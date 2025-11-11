@@ -8,18 +8,25 @@ add.addEventListener('click', function(){
         <div class="task"> 
             <span id="taskname">${document.querySelector('#newtask input').value} </span>
 
-            <button class="delete">Delete</button>
+            <button class="delete">X</button>
         </div>
         `;
+        document.querySelector('#newtask input').value = '';
     }
     // delete dom
 var current_tasks = document.querySelectorAll('.delete');
-console.log(current_tasks)
+
 for(var i=0; i<current_tasks.length; i++){
     current_tasks[i].onclick = function() {
         this.parentNode.remove();
     }
 }
-
+// complete task
+var tasklist = document.querySelectorAll('.task');
+for(var i=0; i<tasklist.length; i++){
+    tasklist[i].onclick = function() {
+        this.classList.toggle('completed')
+    }
+}
 })
 
